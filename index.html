@@ -198,6 +198,26 @@
                 </div>
             </section>
 
+            <!-- NUEVA SECCIÓN: SIGUIENTES EVENTOS (ESTILO CALENDARIO TABER) -->
+            <section id="proximos-eventos" class="py-16 bg-white border-b border-gray-200 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto" data-aos="fade-up">
+                    <div class="text-center mb-10">
+                        <h2 class="text-3xl sm:text-5xl font-extrabold text-gray-800 tracking-tight">Siguientes Eventos</h2>
+                        <p class="font-serif italic text-gray-500 text-base sm:text-lg mt-2">¡Celebra con nosotros!</p>
+                        <!-- Ornamento divisor -->
+                        <div class="flex items-center justify-center mt-5 text-gray-300">
+                            <span class="w-12 h-px bg-gray-200"></span>
+                            <i class="fa-solid fa-feather-pointed mx-3 text-sm"></i>
+                            <span class="w-12 h-px bg-gray-200"></span>
+                        </div>
+                    </div>
+
+                    <div id="upcoming-events-list" class="divide-y divide-gray-200/80">
+                        <!-- Se llena dinámicamente desde Firebase / defaultData -->
+                    </div>
+                </div>
+            </section>
+
             <!-- TABER TV EN VIVO -->
             <section id="en-vivo" class="py-16 bg-gray-900 text-white px-4 sm:px-6 lg:px-8">
                 <div class="max-w-5xl mx-auto" data-aos="fade-up">
@@ -208,6 +228,15 @@
                         </div>
                         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Taber TV En Vivo</h2>
                         <p class="text-gray-400 mt-2">Disfruta de nuestros cultos y servicios transmitidos en tiempo real</p>
+
+                        <!-- BANNER AUTOMÁTICO DE SERVICIO EN VIVO (SOLO HORARIOS PROGRAMADOS) -->
+                        <div id="live-alert-tv" class="hidden mt-5 max-w-2xl mx-auto bg-gradient-to-r from-red-600 via-red-700 to-rose-700 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-red-400/50 flex items-center justify-center space-x-3 animate-pulse">
+                            <span class="w-3 h-3 rounded-full bg-white animate-ping flex-shrink-0"></span>
+                            <div class="text-left sm:text-center">
+                                <span class="font-black uppercase text-xs sm:text-sm tracking-wider block">🔴 ¡Servicio en Vivo Ahora!</span>
+                                <span id="live-alert-tv-desc" class="text-xs text-red-100 font-medium block">Transmitiendo culto en directo desde Taber by Pass</span>
+                            </div>
+                        </div>
                     </div>
                     
                     <div class="bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800">
@@ -231,10 +260,20 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div class="bg-gradient-to-br from-blue-900 to-blue-950 p-8 rounded-3xl shadow-xl border border-blue-800 flex flex-col justify-between" data-aos="zoom-in">
+                        <div class="bg-gradient-to-br from-blue-900 to-blue-950 p-8 rounded-3xl shadow-xl border border-blue-800 flex flex-col justify-between relative" data-aos="zoom-in">
                             <div class="space-y-4 mb-6">
-                                <div class="w-16 h-16 rounded-full bg-blue-700 text-white flex items-center justify-center text-2xl shadow-md animate-pulse">
-                                    <i class="fa-solid fa-radio"></i>
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="w-16 h-16 rounded-full bg-blue-700 text-white flex items-center justify-center text-2xl shadow-md animate-pulse">
+                                        <i class="fa-solid fa-radio"></i>
+                                    </div>
+                                    <!-- AVISO AUTOMÁTICO DE SERVICIO EN VIVO RADIO BAUTISTA -->
+                                    <div id="live-alert-radio" class="hidden bg-red-600 text-white px-3.5 py-2 rounded-xl shadow-lg border border-red-400 flex items-center space-x-2 animate-pulse">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-white animate-ping flex-shrink-0"></span>
+                                        <div>
+                                            <span class="text-[11px] font-black uppercase tracking-wider block leading-tight">🔴 Servicio En Vivo</span>
+                                            <span id="live-alert-radio-desc" class="text-[10px] text-red-100 block leading-tight">Culto en directo</span>
+                                        </div>
+                                    </div>
                                 </div>
                                 <h3 class="text-2xl font-extrabold tracking-tight">Radio Bautista 106.1 FM</h3>
                                 <p class="text-blue-200/80 text-sm">Llevando la palabra de Dios y música cristiana a cada rincón de tu hogar.</p>
@@ -454,6 +493,7 @@
                 <button onclick="switchTab('stats')" id="tab-btn-stats" class="pb-3 font-semibold text-primary border-b-2 border-primary transition whitespace-nowrap">Visitas / Analíticas</button>
                 <button onclick="switchTab('general')" id="tab-btn-general" class="pb-3 font-semibold text-gray-500 hover:text-gray-800 transition whitespace-nowrap">Config y Redes</button>
                 <button onclick="switchTab('banners')" id="tab-btn-banners" class="pb-3 font-semibold text-gray-500 hover:text-gray-800 transition whitespace-nowrap">Banners/Anuncios</button>
+                <button onclick="switchTab('events')" id="tab-btn-events" class="pb-3 font-semibold text-gray-500 hover:text-gray-800 transition whitespace-nowrap">Siguientes Eventos</button>
                 <button onclick="switchTab('teologia')" id="tab-btn-teologia" class="pb-3 font-semibold text-gray-500 hover:text-gray-800 transition whitespace-nowrap">Colegio Teología</button>
                 <button onclick="switchTab('menu')" id="tab-btn-menu" class="pb-3 font-semibold text-gray-500 hover:text-gray-800 transition whitespace-nowrap">Menú</button>
                 <button onclick="switchTab('blog')" id="tab-btn-blog" class="pb-3 font-semibold text-gray-500 hover:text-gray-800 transition whitespace-nowrap">Blog</button>
@@ -619,6 +659,44 @@
                 </form>
                 <h4 class="font-bold text-gray-800 border-b pb-2">Banners Registrados</h4>
                 <div id="admin-banners-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <!-- TAB SIGUIENTES EVENTOS EN ADMIN -->
+            <div id="tab-events" class="admin-tab bg-white rounded-2xl shadow-sm p-6 sm:p-8 space-y-6 hidden">
+                <h3 class="text-xl font-bold text-gray-900">Agregar o Modificar Siguiente Evento</h3>
+                <form onsubmit="saveUpcomingEvent(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-xl border">
+                    <input type="hidden" id="ev-edit-id">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Título del Evento</label>
+                        <input type="text" id="ev-title" placeholder='Ej: ESCUELA BÍBLICA DE VACACIONES "FIRMES EN JESÚS"' required class="w-full border rounded-lg px-3 py-2 bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Fecha y Hora Descriptiva</label>
+                        <input type="text" id="ev-datetime" placeholder="Ej: Noviembre 30, 8:00 AM - Diciembre 11, 2026 12:00 PM CST" required class="w-full border rounded-lg px-3 py-2 bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Mes Corto (Insignia)</label>
+                        <input type="text" id="ev-month" placeholder="NOV / DIC / ENE" maxlength="4" required class="w-full border rounded-lg px-3 py-2 bg-white uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Día del Mes (Insignia)</label>
+                        <input type="text" id="ev-day" placeholder="30 / 1 / 15" maxlength="3" required class="w-full border rounded-lg px-3 py-2 bg-white">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">URL Imagen del Evento</label>
+                        <input type="url" id="ev-img" placeholder="https://ejemplo.com/afiche-evento.jpg" required class="w-full border rounded-lg px-3 py-2 bg-white">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Descripción / Detalles (Opcional - se abre al tocar el evento)</label>
+                        <textarea id="ev-details" rows="2" placeholder="Lugar, requisitos o información adicional del evento..." class="w-full border rounded-lg px-3 py-2 bg-white text-sm"></textarea>
+                    </div>
+                    <div class="md:col-span-2 flex space-x-2">
+                        <button type="submit" id="ev-btn-submit" class="bg-primary text-white font-semibold px-6 py-2.5 rounded-lg transition shadow flex-1">Guardar Evento</button>
+                        <button type="button" onclick="cancelEventEdit()" class="bg-gray-200 text-gray-700 font-semibold px-4 py-2.5 rounded-lg transition hidden" id="ev-btn-cancel">Cancelar</button>
+                    </div>
+                </form>
+                <h4 class="font-bold text-gray-800 border-b pb-2">Siguientes Eventos Registrados</h4>
+                <div id="admin-events-list" class="space-y-3"></div>
             </div>
 
             <!-- TAB COLEGIO DE TEOLOGÍA EN ADMIN -->
@@ -847,6 +925,69 @@
         let currentBannerIndex = 0;
         let initialUrlChecked = false;
 
+        // =========================================================================
+        // VERIFICACIÓN AUTOMÁTICA DE HORARIOS EN VIVO (ZONA HORARIA EL SALVADOR)
+        // =========================================================================
+        function checkLiveServiceSchedule() {
+            const now = new Date();
+            // Obtener día de la semana, hora y minuto exactos en El Salvador (UTC-6 / CST)
+            const formatter = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'America/El_Salvador',
+                weekday: 'short',
+                hour: 'numeric',
+                minute: 'numeric',
+                hour12: false
+            });
+
+            const parts = formatter.formatToParts(now);
+            const weekdayPart = parts.find(p => p.type === 'weekday')?.value || '';
+            const hourPart = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10);
+            const minutePart = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+
+            const currentMinutes = (hourPart === 24 ? 0 : hourPart) * 60 + minutePart;
+
+            // Horarios configurados (en minutos desde medianoche):
+            // Miércoles: 6:00 AM (1h -> 360 a 420) y 6:00 PM (1h -> 1080 a 1140)
+            // Viernes: 6:00 PM (1h -> 1080 a 1140)
+            // Domingo: 7:00 AM (1h -> 420 a 480), 8:00 AM (1.5h -> 480 a 570), 10:00 AM (1.5h -> 600 a 690),
+            //          3:00 PM (1h -> 900 a 960), 4:30 PM (1h -> 990 a 1050)
+            const schedules = [
+                { day: 'Wed', start: 6 * 60, end: 7 * 60, label: 'Culto Matutino de Miércoles (6:00 AM - 7:00 AM)' },
+                { day: 'Wed', start: 18 * 60, end: 19 * 60, label: 'Estudio Bíblico de Miércoles (6:00 PM - 7:00 PM)' },
+                { day: 'Fri', start: 18 * 60, end: 19 * 60, label: 'Culto de Viernes (6:00 PM - 7:00 PM)' },
+                { day: 'Sun', start: 7 * 60, end: 8 * 60, label: 'Primer Culto Dominical (7:00 AM - 8:00 AM)' },
+                { day: 'Sun', start: 8 * 60, end: 9 * 60 + 30, label: 'Segundo Culto Dominical (8:00 AM - 9:30 AM)' },
+                { day: 'Sun', start: 10 * 60, end: 11 * 60 + 30, label: 'Tercer Culto Dominical (10:00 AM - 11:30 AM)' },
+                { day: 'Sun', start: 15 * 60, end: 16 * 60, label: 'Culto Vespertino Dominical (3:00 PM - 4:00 PM)' },
+                { day: 'Sun', start: 16 * 60 + 30, end: 17 * 60 + 30, label: 'Culto de Clausura Dominical (4:30 PM - 5:30 PM)' }
+            ];
+
+            const activeService = schedules.find(s => s.day === weekdayPart && currentMinutes >= s.start && currentMinutes < s.end);
+
+            const tvAlert = document.getElementById('live-alert-tv');
+            const tvAlertDesc = document.getElementById('live-alert-tv-desc');
+            const radioAlert = document.getElementById('live-alert-radio');
+            const radioAlertDesc = document.getElementById('live-alert-radio-desc');
+
+            if (activeService) {
+                if (tvAlert) {
+                    tvAlert.classList.remove('hidden');
+                    if (tvAlertDesc) tvAlertDesc.innerText = activeService.label;
+                }
+                if (radioAlert) {
+                    radioAlert.classList.remove('hidden');
+                    if (radioAlertDesc) radioAlertDesc.innerText = activeService.label;
+                }
+            } else {
+                if (tvAlert) tvAlert.classList.add('hidden');
+                if (radioAlert) radioAlert.classList.add('hidden');
+            }
+        }
+
+        // Ejecutar al cargar y verificar cada 30 segundos
+        checkLiveServiceSchedule();
+        setInterval(checkLiveServiceSchedule, 30000);
+
         // LISTADO COMPLETO DE LOS 66 LIBROS DE LA BIBLIA (REINA VALERA 1960)
         const allBibleBooks = [
             // Antiguo Testamento
@@ -1046,7 +1187,7 @@
             { id: "2", title: "Plan de Salvación", link: "#plan-salvacion" },
             { id: "3", title: "Colegio de Teología", link: "#teologia" },
             { id: "4", title: "Biblia RV1960", link: "#biblia" },
-            { id: "5", title: "Anuncios", link: "#banner-eventos" },
+            { id: "5", title: "Eventos", link: "#proximos-eventos" },
             { id: "6", title: "Taber TV", link: "#en-vivo" },
             { id: "7", title: "Radios En Vivo", link: "#radio" },
             { id: "8", title: "Sermones", link: "#transmision" },
@@ -1148,6 +1289,26 @@
             banners: [
                 { id: "1", title: "Congreso de Jóvenes 2026", subtitle: "Próximo Sábado - 4:00 PM", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&q=80&w=1200", details: "Únete a nuestro gran congreso juvenil.", photos: ["https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&q=80&w=1200", "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&q=80&w=1200"] }
             ],
+            upcomingEvents: [
+                {
+                    id: "1",
+                    title: 'ESCUELA BÍBLICA DE VACACIONES "FIRMES EN JESÚS"',
+                    datetime: "November 30, 8:00am - December 11, 2026 12:00pm CST",
+                    month: "NOV",
+                    day: "30",
+                    img: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=800",
+                    details: "¡Te esperamos en nuestra Escuela Bíblica de Vacaciones! Un tiempo especial lleno de enseñanza bíblica, alabanzas y actividades para los niños."
+                },
+                {
+                    id: "2",
+                    title: 'Martes 1 de diciembre "Mujeres de fe"',
+                    datetime: "December 1, 2026 from 5:00 - 7:30pm CST",
+                    month: "DEC",
+                    day: "1",
+                    img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&q=80&w=800",
+                    details: "Reunión especial de Mujeres de Fe. Ven y comparte una tarde de bendición y palabra."
+                }
+            ],
             menuItems: mandatoryMenuItems,
             teologiaCover: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&q=80&w=1200",
             teologiaGallery: [
@@ -1183,6 +1344,7 @@
                 currentData = {
                     config: { ...defaultData.config, ...(data.config || {}) },
                     banners: Object.values(data.banners || defaultData.banners),
+                    upcomingEvents: Object.values(data.upcomingEvents || defaultData.upcomingEvents),
                     menuItems: savedMenuItems,
                     teologiaCover: data.teologiaCover || defaultData.teologiaCover,
                     teologiaGallery: data.teologiaGallery || defaultData.teologiaGallery,
@@ -1297,6 +1459,80 @@
                 <button onclick="goToBannerSlide(${i})" class="w-3 h-3 rounded-full transition-all duration-300 ${i === index ? 'bg-amber-400 w-8' : 'bg-white/50 hover:bg-white'}"></button>
             `).join('');
         }
+
+        // =========================================================================
+        // RENDER Y SUBPÁGINA DE "SIGUIENTES EVENTOS"
+        // =========================================================================
+        function renderUpcomingEvents() {
+            const container = document.getElementById('upcoming-events-list');
+            if (!container) return;
+
+            const events = currentData.upcomingEvents || [];
+            if (events.length === 0) {
+                container.innerHTML = `<p class="text-center text-gray-400 py-8">No hay eventos próximos programados por el momento.</p>`;
+                return;
+            }
+
+            container.innerHTML = events.map(ev => `
+                <div onclick="openEventSubpage('${ev.id}')" class="py-7 flex flex-col sm:flex-row items-start sm:items-center gap-6 group cursor-pointer hover:bg-gray-50/90 px-4 rounded-2xl transition duration-300">
+                    <!-- Miniatura con insignia de fecha estilo Taber -->
+                    <div class="relative w-full sm:w-64 h-44 sm:h-36 rounded-xl overflow-hidden shadow-md flex-shrink-0 bg-gray-100">
+                        <img src="${ev.img}" alt="${ev.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute bottom-2.5 right-2.5 bg-gray-900/90 backdrop-blur-sm text-white px-3 py-1.5 rounded-lg text-center min-w-[52px] shadow-lg border border-white/10">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-300 leading-none">${ev.month || ''}</span>
+                            <span class="block text-xl font-extrabold leading-tight mt-0.5">${ev.day || ''}</span>
+                        </div>
+                    </div>
+
+                    <!-- Título y Horario -->
+                    <div class="flex-grow space-y-1.5">
+                        <h3 class="text-xl sm:text-2xl font-bold text-gray-800 group-hover:text-primary transition leading-snug">
+                            ${ev.title}
+                        </h3>
+                        <p class="text-sm text-gray-500 font-normal">
+                            ${ev.datetime}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.openEventSubpage = (eventId) => {
+            const ev = (currentData.upcomingEvents || []).find(item => item.id === eventId);
+            if (!ev) return;
+
+            const mainContainer = document.getElementById('main-sections-container');
+            const dedicatedContainer = document.getElementById('dedicated-view-container');
+            const dedicatedContent = document.getElementById('dedicated-content');
+            const backBar = document.getElementById('back-to-home-bar');
+            const badge = document.getElementById('current-view-badge');
+
+            mainContainer.classList.add('hidden');
+            dedicatedContainer.classList.remove('hidden');
+            badge.innerText = "Detalle del Evento";
+            backBar.classList.remove('hidden');
+
+            dedicatedContent.innerHTML = `
+                <div class="max-w-3xl mx-auto space-y-8" data-aos="fade-up">
+                    <div class="text-center space-y-3">
+                        <span class="bg-primary/10 text-primary px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-regular fa-calendar-check mr-1"></i> ${ev.datetime}
+                        </span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900">${ev.title}</h1>
+                    </div>
+
+                    <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-gray-200 space-y-6">
+                        <img src="${ev.img}" onclick="openImageLightbox('${ev.img}')" class="w-full max-h-[480px] object-cover rounded-2xl shadow cursor-pointer hover:opacity-95 transition">
+                        <div class="text-gray-700 text-base sm:text-lg leading-relaxed whitespace-pre-line">
+                            ${ev.details || '¡Te esperamos junto a tu familia para celebrar juntos en Taber by Pass!'}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => { if (window.AOS) AOS.refresh(); }, 100);
+        };
 
         window.openBannerSubpage = (bannerId) => {
             const b = (currentData.banners || []).find(item => item.id === bannerId);
@@ -2048,6 +2284,7 @@
             socialBox.innerHTML = socialHTML;
 
             loadHlsStream(data.config.liveTv);
+            renderUpcomingEvents();
 
             const sortedSermons = getSortedSermons();
             const newestSermonId = sortedSermons.length > 0 ? sortedSermons[0].id : null;
@@ -2145,6 +2382,23 @@
                     <div class="flex items-center space-x-2 flex-shrink-0">
                         <button onclick="editBanner('${b.id}')" class="bg-blue-100 text-blue-700 p-2 rounded-lg hover:bg-blue-200"><i class="fa-solid fa-pen text-xs"></i></button>
                         <button onclick="deleteItem('banners', '${b.id}')" class="bg-red-100 text-red-700 p-2 rounded-lg hover:bg-red-200"><i class="fa-solid fa-trash text-xs"></i></button>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('admin-events-list').innerHTML = (data.upcomingEvents || []).map(ev => `
+                <div class="bg-gray-50 p-3 rounded-xl border flex items-center justify-between">
+                    <div class="flex items-center space-x-3 overflow-hidden">
+                        <img src="${ev.img}" class="w-12 h-12 rounded-lg object-cover flex-shrink-0">
+                        <div class="truncate">
+                            <span class="text-[10px] font-bold bg-gray-800 text-white px-2 py-0.5 rounded uppercase mr-1">${ev.month} ${ev.day}</span>
+                            <h5 class="font-bold text-sm text-gray-900 inline">${ev.title}</h5>
+                            <p class="text-xs text-gray-500 truncate mt-0.5">${ev.datetime}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 flex-shrink-0">
+                        <button onclick="editUpcomingEvent('${ev.id}')" class="bg-blue-100 text-blue-700 p-2 rounded-lg hover:bg-blue-200"><i class="fa-solid fa-pen text-xs"></i></button>
+                        <button onclick="deleteItem('upcomingEvents', '${ev.id}')" class="bg-red-100 text-red-700 p-2 rounded-lg hover:bg-red-200"><i class="fa-solid fa-trash text-xs"></i></button>
                     </div>
                 </div>
             `).join('');
@@ -2274,6 +2528,57 @@
             document.getElementById('banner-photos').value = '';
             document.getElementById('banner-btn-submit').innerText = "Guardar Banner";
             document.getElementById('banner-btn-cancel').classList.add('hidden');
+        };
+
+        window.editUpcomingEvent = (id) => {
+            const ev = (currentData.upcomingEvents || []).find(item => item.id === id);
+            if (!ev) return;
+            document.getElementById('ev-edit-id').value = ev.id;
+            document.getElementById('ev-title').value = ev.title;
+            document.getElementById('ev-datetime').value = ev.datetime;
+            document.getElementById('ev-month').value = ev.month;
+            document.getElementById('ev-day').value = ev.day;
+            document.getElementById('ev-img').value = ev.img;
+            document.getElementById('ev-details').value = ev.details || '';
+            document.getElementById('ev-btn-submit').innerText = "Actualizar Evento";
+            document.getElementById('ev-btn-cancel').classList.remove('hidden');
+        };
+
+        window.cancelEventEdit = () => {
+            document.getElementById('ev-edit-id').value = '';
+            document.getElementById('ev-title').value = '';
+            document.getElementById('ev-datetime').value = '';
+            document.getElementById('ev-month').value = '';
+            document.getElementById('ev-day').value = '';
+            document.getElementById('ev-img').value = '';
+            document.getElementById('ev-details').value = '';
+            document.getElementById('ev-btn-submit').innerText = "Guardar Evento";
+            document.getElementById('ev-btn-cancel').classList.add('hidden');
+        };
+
+        window.saveUpcomingEvent = (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('ev-edit-id').value;
+            const eventData = {
+                id: editId || Date.now().toString(),
+                title: document.getElementById('ev-title').value,
+                datetime: document.getElementById('ev-datetime').value,
+                month: document.getElementById('ev-month').value.toUpperCase(),
+                day: document.getElementById('ev-day').value,
+                img: document.getElementById('ev-img').value,
+                details: document.getElementById('ev-details').value
+            };
+
+            if (!currentData.upcomingEvents) currentData.upcomingEvents = [];
+            if (editId) {
+                const idx = currentData.upcomingEvents.findIndex(item => item.id === editId);
+                if (idx !== -1) currentData.upcomingEvents[idx] = eventData;
+            } else {
+                currentData.upcomingEvents.push(eventData);
+            }
+            saveData(currentData);
+            cancelEventEdit();
+            alert('¡Evento guardado correctamente!');
         };
 
         window.editTeologiaCycle = (id) => {
@@ -2423,7 +2728,7 @@
         window.closeAdminPanel = () => document.getElementById('admin-panel').classList.add('hidden');
 
         window.switchTab = (tabName) => {
-            ['stats', 'general', 'banners', 'teologia', 'menu', 'blog', 'videos', 'galeria', 'horarios'].forEach(t => {
+            ['stats', 'general', 'banners', 'events', 'teologia', 'menu', 'blog', 'videos', 'galeria', 'horarios'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.add('hidden');
                 document.getElementById(`tab-btn-${t}`).classList.remove('text-primary', 'border-b-2', 'border-primary');
             });
